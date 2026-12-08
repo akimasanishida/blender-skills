@@ -1,0 +1,46 @@
+{
+  "permissions": {
+    "deny": [
+      "PowerShell(git push *)",
+      "Bash(git push *)"
+    ],
+    "ask": [
+      "PowerShell(git reset --hard*)",
+      "PowerShell(git rebase *)",
+      "PowerShell(git * --amend*)",
+      "PowerShell(git * --force*)",
+      "PowerShell(git * --no-verify*)",
+      "Bash(git reset --hard*)",
+      "Bash(git rebase *)",
+      "Bash(git * --amend*)",
+      "Bash(git * --force*)",
+      "Bash(git * --no-verify*)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$env:CLAUDE_PROJECT_DIR/.claude/hooks/git_status.ps1\""
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "powershell",
+            "timeout": 180,
+            "command": "pwsh -NoProfile -ExecutionPolicy Bypass -File \"$env:CLAUDE_PROJECT_DIR/.claude/hooks/metrics_stop.ps1\""
+          }
+        ]
+      }
+    ]
+  }
+}

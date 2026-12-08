@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "blender": {
+      "type": "stdio",
+      "command": "uv",
+      "args": [
+        "--directory",
+        "<BLENDER_MCP_DIR>\\mcp",
+        "run",
+        "--python",
+        "3.13",
+        "blender-mcp"
+      ],
+      "env": {}
+    }
+  }
+}
